@@ -1,0 +1,145 @@
+/* Retro Orbit for Homarr, retro design · Nebula · deep purple
+   A terminal look like btop and Discord's system24: flat background, square boxes with their name in
+   the top border, DM Mono text and block meters.
+   Paste into Homarr: Board → Settings → Custom CSS. Background: homarr-<theme>.jpg.                  */
+
+@font-face { font-family: "RO Mono"; font-weight: 300; src: local("DM Mono Light"), url(https://fonts.gstatic.com/s/dmmono/v16/aFTR7PB1QTsUX8KYvrGyIYQ.ttf); }
+@font-face { font-family: "RO Mono"; font-weight: 400; src: local("DM Mono"), url(https://fonts.gstatic.com/s/dmmono/v16/aFTU7PB1QTsUX8KYhh0.ttf); }
+@font-face { font-family: "RO Mono"; font-weight: 500 900; src: local("DM Mono Medium"), url(https://fonts.gstatic.com/s/dmmono/v16/aFTR7PB1QTsUX8KYvumzIYQ.ttf); }
+
+:root {
+  --ro-bg: color-mix(in srgb, #1C1433 42%, black);      /* the shade the background image uses */
+  --ro-fg: #F1E6F7;
+  --ro-sub: rgba(241, 230, 247, 0.7);
+  --ro-accent: #B57BE0;
+  --ro-on-accent: #1C1433;
+  --ro-accent2: #F2A65A;
+  --ro-line: #4A3D73;
+  --ro-hover: color-mix(in srgb, var(--ro-line) 35%, transparent);
+  --ro-font: "RO Mono", "DM Mono", "JetBrainsMono Nerd Font", monospace;
+
+  --mantine-font-family: var(--ro-font);
+  --mantine-font-family-headings: var(--ro-font);
+  --mantine-color-body: var(--ro-bg);
+  --mantine-color-text: var(--ro-fg);
+  --mantine-color-dimmed: var(--ro-sub);
+  --mantine-color-anchor: var(--ro-accent);
+  --mantine-primary-color-filled: var(--ro-accent);
+  --mantine-primary-color-filled-hover: var(--ro-accent2);
+  --mantine-color-default-border: var(--ro-line);
+  --mantine-color-dark-4: var(--ro-line);              /* the greys Homarr uses for pop-ups and lines */
+  --mantine-color-dark-6: var(--ro-bg);
+  --mantine-color-dark-7: var(--ro-bg);
+}
+
+/* ---------------- everywhere: one font, no round corners ---------------- */
+body { overflow-x: hidden; background-color: var(--ro-bg) !important; color: var(--ro-fg); }
+body, body *:not(svg, svg *) { font-family: var(--ro-font) !important; }
+body *, body *::before, body *::after { border-radius: 0 !important; }
+::selection { background: var(--ro-accent); color: var(--ro-on-accent); }
+* { scrollbar-width: none; }
+::-webkit-scrollbar { width: 0; height: 0; }
+main { backdrop-filter: none !important; padding-top: calc(var(--app-shell-header-offset, 0rem) + 16px) !important; }
+
+/* ---------------- top bar + side menu ---------------- */
+header, aside {
+  background: var(--ro-bg) !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  border: 2px solid var(--ro-line) !important;
+  box-shadow: none !important;
+}
+header { margin: 8px 12px 0 !important; width: auto !important; }
+aside { margin: 8px !important; }
+header svg, header button, header a { color: var(--ro-sub) !important; }
+header button:hover svg, header a:hover svg { color: var(--ro-accent) !important; }
+header a h2 {
+  font-weight: 500 !important; font-size: 1.4rem !important; letter-spacing: 0.06em;
+  color: var(--ro-accent) !important; -webkit-text-fill-color: var(--ro-accent) !important;
+  background: none !important; animation: none !important; text-shadow: none !important;
+}
+
+/* ---------------- widgets: boxes named in their top border ---------------- */
+/* room for the names; sizes inside the board are scaled, the inverse scale undoes that */
+[data-type="item"] > .board-grid-content-mount { inset: calc(9px * var(--board-canvas-inverse-scale, 1)) calc(5px * var(--board-canvas-inverse-scale, 1)) calc(3px * var(--board-canvas-inverse-scale, 1)) !important; }
+[data-type="item"] > .board-grid-content-mount:has(.app-wrapper) { inset: calc(4px * var(--board-canvas-inverse-scale, 1)) !important; }
+
+.board-grid-item-content {
+  --ro-px: calc(1px * var(--board-canvas-inverse-scale, 1));
+  background: var(--ro-bg) !important; color: var(--ro-fg);
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  border: calc(2 * var(--ro-px)) solid var(--ro-line) !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s ease;
+}
+.board-grid-item-content:hover { border-color: var(--ro-accent) !important; }
+.board-grid-item-content[class*="-wrapper"]:not(.app-wrapper) { position: relative; overflow: visible !important; }
+.board-grid-item-content[class*="-wrapper"]:not(.app-wrapper) > * { overflow: hidden; }
+.board-grid-item-content[class*="-wrapper"]:not(.app-wrapper)::after {
+  content: var(--ro-name, "widget");
+  position: absolute; top: calc(-10 * var(--ro-px)); left: calc(10 * var(--ro-px)); z-index: 2; pointer-events: none;
+  padding: 0 calc(4 * var(--ro-px)); background: var(--ro-bg); color: var(--ro-sub);
+  font: 500 calc(13 * var(--ro-px)) / calc(18 * var(--ro-px)) var(--ro-font);
+  transition: color 0.2s ease;
+}
+.board-grid-item-content[class*="-wrapper"]:not(.app-wrapper):hover::after { color: var(--ro-accent); }
+.bookmarks-wrapper { --ro-name: "bookmarks"; }
+.stats-wrapper { --ro-name: "stats"; }
+.healthMonitoring-wrapper { --ro-name: "system"; }
+.clock-wrapper { --ro-name: "clock"; }
+.weather-wrapper { --ro-name: "weather"; }
+.calendar-wrapper { --ro-name: "calendar"; }
+.downloads-wrapper { --ro-name: "downloads"; }
+.mediaServer-wrapper { --ro-name: "streams"; }
+.notebook-wrapper { --ro-name: "notes"; }
+.rssFeed-wrapper { --ro-name: "news"; }
+[class*="immich"][class*="-wrapper"] { --ro-name: "photos"; }
+[class*="mediaRequests"][class*="-wrapper"] { --ro-name: "requests"; }
+[class*="dnsHole"][class*="-wrapper"] { --ro-name: "dns"; }
+
+/* groups: an outline in the color picked for the group */
+.board-grid-item-content:has(> [data-board-container-collapsed]) { background: transparent !important; border: 0 !important; }
+.board-grid-item-content > [data-board-container-collapsed] {
+  background: transparent !important; box-shadow: none !important;
+  border: calc(2px * var(--board-canvas-inverse-scale, 1)) solid color-mix(in srgb, var(--container-border-color, var(--ro-line)) 65%, transparent) !important;
+}
+[data-board-container-header] { background: var(--ro-bg) !important; }
+[data-board-container-label] > span:first-child { color: var(--ro-accent) !important; font-weight: 500 !important; }
+[data-board-container-label] > span:first-child::before { content: "── "; color: var(--ro-line); }
+
+/* widget internals stay transparent so the box color shows */
+.board-grid-item-content *:not([style*="background-color"]):where(:not([class*="_indicator"])) { background-color: transparent !important; color: inherit; }
+.board-grid-item-content th { background-image: none !important; }
+/* tiles inside a group are widget internals too: give them their box color back */
+.board-grid-item-content .board-grid-item-content[class][class]:not(:has(> [data-board-container-collapsed])) { background-color: var(--ro-bg) !important; }
+.bookmarks-wrapper a.mantine-Card-root { border-color: var(--ro-line) !important; }
+.bookmarks-wrapper a.mantine-Card-root:hover { border-color: var(--ro-accent) !important; }
+.board-grid-item-content a:hover { color: var(--ro-accent) !important; }
+
+/* ---------------- meters + badges ---------------- */
+.board-grid-item-content .mantine-Progress-root {
+  background-color: var(--ro-hover) !important;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);
+}
+.board-grid-item-content .mantine-Progress-section { background-color: var(--progress-section-color, var(--ro-accent)) !important; }
+.mantine-Badge-root, .board-grid-item-content .mantine-Badge-root {
+  background: var(--ro-bg) !important; color: var(--ro-accent2) !important;
+  border: 1px solid currentColor !important; font-weight: 500;
+}
+
+/* ---------------- inputs, buttons, menus ---------------- */
+.mantine-Input-input, button.mantine-Input-input.mantine-TextInput-input {
+  background: var(--ro-bg) !important; color: var(--ro-fg) !important;
+  border: 2px solid var(--ro-line) !important; box-shadow: none !important; backdrop-filter: none !important;
+}
+.mantine-Input-input:hover, .mantine-Input-input:focus { border-color: var(--ro-accent) !important; }
+.mantine-Input-input::placeholder { color: var(--ro-sub) !important; }
+.mantine-Button-root[data-variant="filled"], .mantine-ActionIcon-root[data-variant="filled"], [data-active="true"] {
+  background: var(--ro-accent) !important; color: var(--ro-on-accent) !important;
+}
+.mantine-Popover-dropdown, .mantine-Menu-dropdown, .mantine-HoverCard-dropdown, .mantine-Modal-content, .mantine-Modal-header {
+  background: var(--ro-bg) !important; color: var(--ro-fg) !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important;
+}
+.mantine-Popover-dropdown, .mantine-Menu-dropdown, .mantine-HoverCard-dropdown, .mantine-Modal-content { border: 2px solid var(--ro-line) !important; }
+.mantine-Menu-dropdown .mantine-Input-input, .mantine-Menu-dropdown .mantine-Input-input * { font-size: 12px !important; white-space: nowrap; }
+.mantine-Menu-item:hover, .mantine-Menu-item[data-hovered] { background: var(--ro-accent) !important; color: var(--ro-on-accent) !important; }
