@@ -34,6 +34,7 @@
 
 /* ---------------- everywhere: one font, no round corners ---------------- */
 body { overflow-x: hidden; background-color: var(--ro-bg) !important; color: var(--ro-fg); }
+html { background-color: var(--ro-bg) !important; }   /* Mantine leaves it grey: it showed as a bar under short pages */
 body, body *:not(svg, svg *) { font-family: var(--ro-font) !important; }
 body *, body *::before, body *::after { border-radius: 0 !important; }
 ::selection { background: var(--ro-accent); color: var(--ro-on-accent); }
@@ -133,7 +134,7 @@ header a h2 {
 }
 .mantine-Input-input:hover, .mantine-Input-input:focus { border-color: var(--ro-accent) !important; }
 .mantine-Input-input::placeholder { color: var(--ro-sub) !important; }
-.mantine-Button-root[data-variant="filled"], .mantine-ActionIcon-root[data-variant="filled"], [data-active="true"] {
+.mantine-Button-root[data-variant="filled"], .mantine-ActionIcon-root[data-variant="filled"], [data-active="true"]:not(.mantine-Accordion-item, [data-accordion-control]) {   /* open accordion sections (Proxmox widget) are not buttons */
   background: var(--ro-accent) !important; color: var(--ro-on-accent) !important;
 }
 .mantine-Popover-dropdown, .mantine-Menu-dropdown, .mantine-HoverCard-dropdown, .mantine-Modal-content, .mantine-Modal-header {
