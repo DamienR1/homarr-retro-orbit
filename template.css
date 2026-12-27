@@ -108,7 +108,15 @@ header a h2 {
 [data-board-container-label] > span:first-child::before { content: "── "; color: var(--ro-line); }
 
 /* widget internals stay transparent so the box color shows */
-.board-grid-item-content *:not([style*="background-color"]):where(:not([class*="_indicator"])) { background-color: transparent !important; color: inherit; }
+.board-grid-item-content *:not([style*="background-color"]):where(:not([class*="_indicator"], .smartHome-controls-wrapper *)) { background-color: transparent !important; color: inherit; }
+/* smart home controls draw their bars, tracks and buttons as backgrounds: keep those, in the theme's colors */
+.smartHome-controls-wrapper {
+  --ro-name: none;   /* it has its own titles */
+  --mantine-color-body: var(--ro-bg); --mantine-color-text: var(--ro-fg); --mantine-color-dimmed: var(--ro-sub);
+  --mantine-color-default-border: var(--ro-line);
+  --mantine-primary-color-filled: var(--ro-accent); --mantine-primary-color-contrast: var(--ro-on-accent);
+}
+.smartHome-controls-wrapper [class*="styles_root"] { --accent: var(--ro-accent); --on-accent: var(--ro-on-accent); }
 .board-grid-item-content th { background-image: none !important; }
 /* tiles inside a group are widget internals too: give them their box color back */
 .board-grid-item-content .board-grid-item-content[class][class]:not(:has(> [data-board-container-collapsed])) { background-color: var(--ro-bg) !important; }
